@@ -6,7 +6,7 @@ function X(v){return typeof v=='string'?v:v==null?'':v===!0?'TRUE':v===!1?'FALSE
 function B(v){if(typeof v!='string')return v==null?!1:!!v;let s=v.toLowerCase();if(s!='true'&&s!='false')throw _V;return s=='true'}
 const K=v=>typeof v=='number'?0:typeof v=='string'?1:2;
 function C(a,b){if(typeof a=='number')return Math.sign(a-b);if(typeof a=='string')return(a=a.toLowerCase())<(b=b.toLowerCase())?-1:a>b?1:0;return a-b}
-function P(o,l,r){if(l==null)l=K(r)?K(r)==1?'':!1:0;if(r==null)r=K(l)?K(l)==1?'':!1:0;let a=K(l),b=K(r),c=a!=b?a<b?-1:1:C(l,r);o=o=='='?'==':o=='<>'?'!=':o;return eval(c+o+0)}
+function P(o,l,r){if(l==null)l=[0,'',!1][K(r)];if(r==null)r=[0,'',!1][K(l)];let a=K(l),b=K(r),c=a!=b?a<b?-1:1:C(l,r);o=o=='='?'==':o=='<>'?'!=':o;return eval(c+o+0)}
 function A(o,l,r){l=N(l);r=N(r);if(o=='/'&&!r)throw _D;if(o=='^'&&!l&&(!r||r<0))throw!r?_U:_D;let x=o=='+'?l+r:o=='-'?l-r:o=='*'?l*r:o=='/'?l/r:Math.pow(l,r);if(!isFinite(x))throw _U;return x}
 let s='',i=0;
 function wd(){let m=/^[\w$]+/.exec(s.slice(i));return m?(i+=m[0].length,m[0].toUpperCase()):''}
